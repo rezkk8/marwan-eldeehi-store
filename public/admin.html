@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d4fb8">
+  <title>إدارة المنتجات | مروان الديهي</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+  <header class="admin-topbar">
+    <a class="admin-brand" href="/" aria-label="العودة للمتجر"><img src="/assets/marwan-logo.png" alt="مروان الديهي"></a>
+    <div><span class="admin-kicker">MARWAN EL-DEEHI</span><h1>إدارة المنتجات</h1></div>
+    <div class="admin-header-actions"><button class="admin-settings-btn" id="credentialsBtn" type="button">بيانات الدخول</button><button class="admin-logout" id="logoutBtn" type="button">تسجيل الخروج</button><a class="back-store" href="/">العودة للمتجر ←</a></div>
+  </header>
+
+  <main class="admin-shell">
+    <section class="admin-stats" aria-label="ملخص المتجر">
+      <article><span>إجمالي المنتجات</span><strong id="statProducts">0</strong></article>
+      <article><span>الأقسام</span><strong id="statCategories">0</strong></article>
+      <article><span>منتجات القسم الحالي</span><strong id="statVisible">0</strong></article>
+    </section>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <div class="sidebar-head"><div><span class="admin-kicker">CATALOG</span><h2>الأقسام</h2></div><button class="icon-add" id="addCategoryBtn" type="button" aria-label="إضافة قسم">+</button></div>
+        <button class="category-filter active" type="button" data-category="الكل"><span>كل المنتجات</span><b id="allCount">0</b></button>
+        <div id="adminCategories" class="admin-categories"><p class="loading">جاري تحميل الأقسام...</p></div>
+      </aside>
+
+      <section class="admin-content">
+        <div class="content-head">
+          <div><span class="admin-kicker">PRODUCT MANAGEMENT</span><h2 id="currentCategoryTitle">كل المنتجات</h2><p id="currentCategoryDescription">تحكم في أسماء المنتجات وأسعارها وصورها من مكان واحد.</p></div>
+          <button class="primary-admin-btn" id="addProductBtn" type="button">+ إضافة منتج</button>
+        </div>
+        <div class="admin-toolbar">
+          <label class="admin-search"><span>⌕</span><input id="adminSearch" type="search" placeholder="ابحث عن منتج أو قسم..."></label>
+          <button class="secondary-admin-btn" id="refreshBtn" type="button">تحديث</button>
+        </div>
+        <div id="adminMessage" class="admin-message" role="status"></div>
+        <div id="adminProducts" class="admin-products"><p class="loading">جاري تحميل المنتجات...</p></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="admin-modal" id="productModal" aria-hidden="true">
+    <section class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <div class="dialog-head"><div><span class="admin-kicker">PRODUCT</span><h2 id="productModalTitle">إضافة منتج</h2></div><button class="dialog-close" type="button" data-close="productModal">×</button></div>
+      <form id="productForm" class="admin-form">
+        <div class="form-grid">
+          <label>اسم المنتج<input id="productName" name="name" required maxlength="120" placeholder="مثال: جراب آيفون فاخر"></label>
+          <label>القسم<select id="productCategory" name="category" required></select></label>
+          <label>السعر الحالي<input id="productPrice" name="price" required type="number" min="0" step="1" placeholder="250"></label>
+          <label>السعر القديم<input id="productOldPrice" name="oldPrice" type="number" min="0" step="1" placeholder="اختياري"></label>
+          <label>الشارة<input id="productBadge" name="badge" maxlength="50" placeholder="جديد / عرض / الأكثر مبيعًا"></label>
+          <label class="image-picker-field">صورة المنتج من الجهاز<input id="productImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif"><span class="image-picker-button">اختيار صورة من المعرض</span><small id="selectedImageName">لم يتم اختيار صورة جديدة</small></label>
+        </div>
+        <div class="upload-preview"><img id="productImagePreview" src="/assets/products/accessories.jpg" alt="معاينة صورة المنتج"><input id="productImage" type="hidden" value="/assets/products/accessories.jpg"></div>
+        <label>وصف المنتج<textarea id="productDescription" name="description" maxlength="220" rows="3" placeholder="وصف مختصر يظهر داخل الكارت"></textarea></label>
+        <p class="form-hint">اختار صورة المنتج من المعرض، وسيتم حفظها تلقائيًا داخل الموقع.</p>
+        <div class="dialog-actions"><button class="secondary-admin-btn" type="button" data-close="productModal">إلغاء</button><button class="primary-admin-btn" type="submit">حفظ المنتج</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="admin-modal" id="categoryModal" aria-hidden="true">
+    <section class="admin-dialog small-dialog" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
+      <div class="dialog-head"><div><span class="admin-kicker">CATEGORY</span><h2 id="categoryModalTitle">إضافة قسم</h2></div><button class="dialog-close" type="button" data-close="categoryModal">×</button></div>
+      <form id="categoryForm" class="admin-form">
+        <label>اسم القسم<input id="categoryName" name="name" required maxlength="80" placeholder="مثال: حوامل الموبايل"></label>
+        <label>الرابط المختصر<input id="categorySlug" name="slug" maxlength="80" placeholder="phone-stands (اختياري)"></label>
+        <label>وصف القسم<textarea id="categoryDescription" name="description" maxlength="180" rows="3" placeholder="وصف قصير للقسم"></textarea></label>
+        <div class="dialog-actions"><button class="secondary-admin-btn" type="button" data-close="categoryModal">إلغاء</button><button class="primary-admin-btn" type="submit">حفظ القسم</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="admin-modal" id="credentialsModal" aria-hidden="true">
+    <section class="admin-dialog small-dialog" role="dialog" aria-modal="true" aria-labelledby="credentialsModalTitle">
+      <div class="dialog-head"><div><span class="admin-kicker">SECURITY</span><h2 id="credentialsModalTitle">تعديل بيانات الدخول</h2></div><button class="dialog-close" type="button" data-close="credentialsModal">×</button></div>
+      <form id="credentialsForm" class="admin-form">
+        <label>اسم المستخدم الجديد<input id="credentialsUsername" name="username" type="text" autocomplete="username" required maxlength="120"></label>
+        <label>كلمة المرور الحالية<input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required></label>
+        <label>كلمة المرور الجديدة<input id="newPassword" name="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="اتركها فارغة بدون تغيير"></label>
+        <label>تأكيد كلمة المرور الجديدة<input id="passwordConfirmation" name="passwordConfirmation" type="password" autocomplete="new-password" minlength="8" placeholder="أعد كتابة كلمة المرور الجديدة"></label>
+        <p class="form-hint">يجب أن تتكون كلمة المرور الجديدة من 8 أحرف على الأقل.</p>
+        <div id="credentialsMessage" class="admin-message" role="status"></div>
+        <div class="dialog-actions"><button class="secondary-admin-btn" type="button" data-close="credentialsModal">إلغاء</button><button class="primary-admin-btn" type="submit">حفظ بيانات الدخول</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast admin-toast" id="adminToast"></div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

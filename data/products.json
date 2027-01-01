@@ -1,0 +1,119 @@
+[
+  {
+    "id": 1,
+    "name": "جراب حماية شفاف",
+    "category": "جرابات",
+    "price": 180,
+    "oldPrice": 220,
+    "image": "/assets/products/case-featured.jpg",
+    "badge": "الأكثر مبيعاً",
+    "description": "جراب شفاف أنيق يساعد على حماية الموبايل."
+  },
+  {
+    "id": 2,
+    "name": "جراب موبايل أنيق",
+    "category": "جرابات",
+    "price": 250,
+    "image": "/assets/products/case-elegant.jpg",
+    "description": "تصميم عملي وأنيق للاستخدام اليومي."
+  },
+  {
+    "id": 3,
+    "name": "جراب حماية قوي",
+    "category": "جرابات",
+    "price": 320,
+    "oldPrice": 370,
+    "image": "/assets/products/case-strong.jpg",
+    "badge": "عرض"
+  },
+  {
+    "id": 4,
+    "name": "شاحن سريع USB-C",
+    "category": "شواحن",
+    "price": 450,
+    "oldPrice": 520,
+    "image": "/assets/products/charger-fast.jpg"
+  },
+  {
+    "id": 5,
+    "name": "شاحن لاسلكي",
+    "category": "شواحن",
+    "price": 590,
+    "image": "/assets/products/charger-wireless.jpg"
+  },
+  {
+    "id": 6,
+    "name": "رأس شاحن USB-C",
+    "category": "شواحن",
+    "price": 300,
+    "image": "/assets/products/charger-head.jpg"
+  },
+  {
+    "id": 7,
+    "name": "كابل Type-C سريع",
+    "category": "كابلات",
+    "price": 140,
+    "oldPrice": 180,
+    "image": "/assets/products/cable-fast.jpg"
+  },
+  {
+    "id": 8,
+    "name": "كابل شحن",
+    "category": "كابلات",
+    "price": 190,
+    "image": "/assets/products/cable-charge.jpg"
+  },
+  {
+    "id": 9,
+    "name": "كابل متعدد الاستخدام",
+    "category": "كابلات",
+    "price": 220,
+    "image": "/assets/products/cable-multi.jpg"
+  },
+  {
+    "id": 10,
+    "name": "سماعة بلوتوث",
+    "category": "هاند فري",
+    "price": 650,
+    "oldPrice": 750,
+    "image": "/assets/products/headphones-red.jpg",
+    "badge": "مميز"
+  },
+  {
+    "id": 11,
+    "name": "هاند فري سلك",
+    "category": "هاند فري",
+    "price": 160,
+    "image": "/assets/products/handsfree-wired.jpg"
+  },
+  {
+    "id": 12,
+    "name": "سماعة لاسلكية",
+    "category": "هاند فري",
+    "price": 890,
+    "image": "/assets/products/headphones-white.jpg"
+  },
+  {
+    "id": 13,
+    "name": "ساعة ذكية",
+    "category": "ساعات",
+    "price": 1250,
+    "oldPrice": 1450,
+    "image": "/assets/products/watch-smart.jpg",
+    "badge": "جديد"
+  },
+  {
+    "id": 14,
+    "name": "ساعة رياضية",
+    "category": "ساعات",
+    "price": 990,
+    "image": "/assets/products/watch-sport.jpg"
+  },
+  {
+    "id": 15,
+    "name": "ساعة Smart Watch",
+    "category": "ساعات",
+    "price": 1490,
+    "image": "/assets/products/watch-classic.jpg"
+  }
+]

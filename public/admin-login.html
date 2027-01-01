@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d4fb8">
+  <title>دخول الإدارة | مروان الديهي</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <img class="login-logo" src="/assets/marwan-logo.png" alt="مروان الديهي">
+    <span class="admin-kicker">PRIVATE ADMIN AREA</span>
+    <h1>تسجيل دخول الإدارة</h1>
+    <p class="login-subtitle">اكتب بيانات الدخول للوصول إلى لوحة المنتجات والأقسام.</p>
+    <form id="loginForm" class="login-form">
+      <label>اسم المستخدم<input id="username" name="username" type="text" autocomplete="username" required autofocus></label>
+      <label>كلمة المرور<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+      <p id="loginError" class="login-error" role="alert"></p>
+      <button id="loginButton" class="login-submit" type="submit">دخول لوحة الإدارة</button>
+    </form>
+    <a class="login-back" href="/">← العودة إلى المتجر</a>
+  </main>
+  <script src="/js/admin-login.js"></script>
+</body>
+</html>

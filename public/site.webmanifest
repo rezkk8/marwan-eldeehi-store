@@ -1,0 +1,11 @@
+{
+  "name": "مروان الديهي | إكسسوارات الموبايل",
+  "short_name": "مروان الديهي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffaf7",
+  "theme_color": "#1468e8",
+  "description": "متجر مروان الديهي لإكسسوارات الموبايل"
+}
