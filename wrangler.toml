@@ -1,0 +1,21 @@
+name = "marwan-eldeehi-store"
+main = "cloudflare/worker.js"
+compatibility_date = "2026-12-31"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "marwan-eldeehi-store"
+database_id = "b362eb62-da8d-449a-b0e0-d5da537a7ac7"
+migrations_dir = "cloudflare/migrations"
+
+[[r2_buckets]]
+binding = "PRODUCT_IMAGES"
+bucket_name = "marwan-eldeehi-product-images"
+
+[vars]
+NODE_ENV = "production"
